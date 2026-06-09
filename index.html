@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>半導体工学１ 復習テストWeb</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
+            --bg-color: #f8f9fa;
+        }
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+            line-height: 1.8;
+            background-color: var(--bg-color);
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem 5rem 1rem;
+        }
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 2rem;
+        }
+        .tab-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 10px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .tab-btn.active {
+            background: var(--accent-color);
+            color: white;
+        }
+        .quiz-section {
+            display: none;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .quiz-section.active {
+            display: block;
+        }
+        .question-block {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed #ddd;
+        }
+        .question-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        .quiz-input {
+            width: 100px;
+            padding: 4px 8px;
+            margin: 2px 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 1rem;
+        }
+        .quiz-input.correct {
+            background-color: #d4edda;
+            border-color: var(--success-color);
+            color: #155724;
+        }
+        .quiz-input.incorrect {
+            background-color: #f8d7da;
+            border-color: var(--error-color);
+            color: #721c24;
+        }
+        .action-area {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+        button.action-btn {
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .score-btn { background: var(--accent-color); color: white; }
+        .score-btn:hover { background: #2980b9; }
+        .reset-btn { background: #95a5a6; color: white; }
+        .reset-btn:hover { background: #7f8c8d; }
+        .result-msg {
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .answer-list {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #fdfefe;
+            border: 1px solid #d6dbdf;
+            border-radius: 4px;
+            display: none;
+        }
+        sup { font-size: 0.75rem; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>半導体工学１ 復習テスト Webアプリ</h1>
+    <p>各回のタブを切り替えて問題を解き、採点ボタンを押してください。※元素記号は大文字・小文字を厳密に区別します。</p>
+</header>
+
+<div class="container">
+    <!-- タブメニュー -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(1)">第1回</button>
+        <button class="tab-btn" onclick="switchTab(2)">第2回</button>
+        <button class="tab-btn" onclick="switchTab(3)">第3回</button>
+        <button class="tab-btn" onclick="switchTab(4)">第4回</button>
+        <button class="tab-btn" onclick="switchTab(5)">第5回</button>
+        <button class="tab-btn" onclick="switchTab(6)">第6回</button>
+    </div>
+
+    <!-- =============== 第1回 =============== -->
+    <div id="quiz-sec-1" class="quiz-section active">
+        <h2>半導体工学１ 復習テスト（第１回） <sup>[1, 2]</sup></h2>
+        
+        <div class="question-block">
+            <div class="question-title">【問１】</div>
+            <p>構造を指標にした場合、固体は単結晶、<input type="text" class="quiz-input" data-ans="多結晶"><sup>(1)</sup>、アモルファスに分類される。</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問２】</div>
+            <p>抵抗率を指標にした場合、固体は導電体、<input type="text" class="quiz-input" data-ans="半導体"><sup>(2)</sup>、絶縁体に分類される。</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問３】</div>
+            <p>抵抗率を指標にして(1)銅、(2)天然ゴム、(3)ゲルマニウムを分類しなさい。</p>
+            <p>
+                (1) <input type="text" class="quiz-input" data-ans="導電体"> 
+                (2) <input type="text" class="quiz-input" data-ans="絶縁体"> 
+                (3) <input type="text" class="quiz-input" data-ans="半導体">
+            </p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問４】</div>
+            <p>原子は(1)、(2)、(3)から構成されており、(1)と(2)は電荷を帯びている。また、(4)は(1)と(3)から構成される。</p>
+            <p>
+                (1) <input type="text" class="quiz-input" data-ans="陽子"> 
+                (2) <input type="text" class="quiz-input" data-ans="電子"> 
+                (3) <input type="text" class="quiz-input" data-ans="中性子"> 
+                (4) <input type="text" class="quiz-input" data-ans="原子核">
+            </p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問５】</div>
+            <p>p軌道の種類を示しなさい。（※順不同・スペース区切り）</p>
+            <p><input type="text" class="quiz-input" style="width:250px;" data-ans="px py pz" data-type="multi"></p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問６】</div>
+            <p>d軌道の種類を示しなさい。（※順不同・スペース区切り）</p>
+            <p><input type="text" class="quiz-input" style="width:350px;" data-ans="dxy dyz dzx dz² dx²-y²" data-type="multi"></p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問７】</div>
+            <p>原子軌道は電子の(1)が最も高い(2)からの距離である。</p>
+            <p>
+                (1) <input type="text" class="quiz-input" data-ans="存在確率"> 
+                (2) <input type="text" class="quiz-input" data-ans="原子核">
+            </p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問８】</div>
+            <p>原子番号 13、14、15、31番の元素記号を示しなさい。※大文字・小文字を区別します</p>
+            <p>
+                13: <input type="text" class="quiz-input" data-ans="Al" data-type="strict"> 
+                14: <input type="text" class="quiz-input" data-ans="Si" data-type="strict"> 
+                15: <input type="text" class="quiz-input" data-ans="P" data-type="strict"> 
+                31: <input type="text" class="quiz-input" data-ans="Ga" data-type="strict">
+            </p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問９】</div>
+            <p>Si、Cr、Cuの電子構造を示しなさい。※大文字・小文字を区別します</p>
+            <p>Si: <input type="text" class="quiz-input" style="width:250px;" data-ans="1s²2s²2p⁶3s²3p²" data-type="strict"></p>
+            <p>Cr: <input type="text" class="quiz-input" style="width:300px;" data-ans="1s²2s²2p⁶3s²3p⁶3d⁵4s¹" data-type="strict"></p>
+            <p>Cu: <input type="text" class="quiz-input" style="width:300px;" data-ans="1s²2s²2p⁶3s²3p⁶3d¹⁰4s¹" data-type="strict"></p>
+        </div>
+    </div>
+
+    <!-- =============== 第2回 =============== -->
+    <div id="quiz-sec-2" class="quiz-section">
+        <h2>半導体工学１ 復習テスト（第２回） <sup>[3, 4]</sup></h2>
+        
+        <div class="question-block">
+            <div class="question-title">【問１】</div>
+            <p>電子が存在する軌道のエネルギーについて記述した以下の説明文の空所を埋めよ。</p>
+            <p>「一般には、電子の軌道は(1)<input type="text" class="quiz-input" data-ans="1s">軌道＜2s 軌道＜(2)<input type="text" class="quiz-input" data-ans="2p">軌道＜3s 軌道＜3p 軌道＜(3)<input type="text" class="quiz-input" data-ans="4s">軌道＜(4)<input type="text" class="quiz-input" data-ans="3d">軌道の順にエネルギーが高くなると考えられている」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問２】</div>
+            <p>電子のエネルギーが 1s 軌道＜2s 軌道＜3s 軌道の順に高くなる理由を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「1s 軌道＜2s 軌道＜3s 軌道の順に電子が存在する軌道の(1)<input type="text" class="quiz-input" data-ans="半径,サイズ" data-type="or">が大きくなるため、(2)<input type="text" class="quiz-input" data-ans="陽子">と電子の間に働く(3)<input type="text" class="quiz-input" data-ans="引">力が弱くなり、その結果、電子が(4)<input type="text" class="quiz-input" data-ans="不安定">になるから」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問３】</div>
+            <p>電子のエネルギーが 3s 軌道＜3p 軌道＜3d 軌道の順に高くなる理由を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「3s 軌道＜3p 軌道＜3d 軌道の順に電子が存在する軌道の(1)<input type="text" class="quiz-input" data-ans="浸透度">が小さくなることで(2)<input type="text" class="quiz-input" data-ans="有効核電荷">が低下し、さらに内側の電子による(3)<input type="text" class="quiz-input" data-ans="遮蔽">効果を受けやすくなるため、電子の(4)<input type="text" class="quiz-input" data-ans="エネルギー">が高くなるから」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問４】</div>
+            <p>以下の説明文の空所を埋めよ。</p>
+            <p>「(1)<input type="text" class="quiz-input" data-ans="パウリ">の排他原理によると、１つの軌道に収容される電子の数は最大 2 個であり、同じ軌道に収容される電子は(2)<input type="text" class="quiz-input" data-ans="スピン">の向きが逆である」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問５】</div>
+            <p>以下の説明文の空所を埋めよ。</p>
+            <p>「(1)<input type="text" class="quiz-input" data-ans="フント">の規則によると、(2)<input type="text" class="quiz-input" data-ans="軌道">のエネルギーが等しい場合、電子はすべての軌道が満たされるまで 1 個ずつ収容される」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問６】</div>
+            <p>K、Ca、Cr、Cu の電子構造を示しなさい。※大文字・小文字を区別します</p>
+            <p>K : <input type="text" class="quiz-input" style="width:300px;" data-ans="1s²2s²2p⁶3s²3p⁶4s¹" data-type="strict"></p>
+            <p>Ca: <input type="text" class="quiz-input" style="width:300px;" data-ans="1s²2s²2p⁶3s²3p⁶4s²" data-type="strict"></p>
+            <p>Cr: <input type="text" class="quiz-input" style="width:300px;" data-ans="1s²2s²2p⁶3s²3p⁶3d⁵4s¹" data-type="strict"></p>
+            <p>Cu: <input type="text" class="quiz-input" style="width:300px;" data-ans="1s²2s²2p⁶3s²3p⁶3d¹⁰4s¹" data-type="strict"></p>
+        </div>
+    </div>
+
+    <!-- =============== 第3回 =============== -->
+    <div id="quiz-sec-3" class="quiz-section">
+        <h2>半導体工学１ 復習テスト（第３回） <sup>[5, 6]</sup></h2>
+        
+        <div class="question-block">
+            <div class="question-title">【問１】</div>
+            <p>孤立した原子について、電子のエネルギーレベルを「線」で表す理由を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「隣接する(1)<input type="text" class="quiz-input" data-ans="原子">から全く影響を受けない。すなわち、(2)<input type="text" class="quiz-input" data-ans="原子軌道">が重ならないことから(3)<input type="text" class="quiz-input" data-ans="原子">同士が(4)<input type="text" class="quiz-input" data-ans="相互作用">しないため」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問２】</div>
+            <p>固体について、電子のエネルギーレベルを「帯」で表す理由を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「周辺の多くの(1)<input type="text" class="quiz-input" data-ans="原子">から影響を受ける。すなわち、(2)<input type="text" class="quiz-input" data-ans="原子軌道">が(3)<input type="text" class="quiz-input" data-ans="直接">的、(4)<input type="text" class="quiz-input" data-ans="間接">的に重なることから(5)<input type="text" class="quiz-input" data-ans="原子">同士は(6)<input type="text" class="quiz-input" data-ans="相互作用">する。この時、その影響を受ける(7)<input type="text" class="quiz-input" data-ans="原子">の個数が(8)<input type="text" class="quiz-input" data-ans="多">いため、エネルギーレベルが(9)<input type="text" class="quiz-input" data-ans="無数">に(10)<input type="text" class="quiz-input" data-ans="分裂">し帯状になる。」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問３】</div>
+            <p>2s 軌道の電子のエネルギーレベルが 1s 軌道に比べて長い原子間距離から分裂を始める理由を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「(1)<input type="text" class="quiz-input" data-ans="2s">軌道は(2)<input type="text" class="quiz-input" data-ans="1s">軌道に比べて(3)<input type="text" class="quiz-input" data-ans="軌道半径">が大きく、長い原子間距離から(4)<input type="text" class="quiz-input" data-ans="原子軌道">が重なり始め、(5)<input type="text" class="quiz-input" data-ans="原子">同士が(6)<input type="text" class="quiz-input" data-ans="相互作用">するため」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問４】</div>
+            <p>格子定数について記述した以下の説明文の空所を埋めよ。</p>
+            <p>「(1)<input type="text" class="quiz-input" data-ans="電子－原子核">間の引力と(2)<input type="text" class="quiz-input" data-ans="電子">間・(3)<input type="text" class="quiz-input" data-ans="原子核">間の反発の合計がエネルギー的に最も低くなることで、(4)<input type="text" class="quiz-input" data-ans="原子">同士が結合し(5)<input type="text" class="quiz-input" data-ans="規則">的な(6)<input type="text" class="quiz-input" data-ans="配列">（(7)<input type="text" class="quiz-input" data-ans="結晶">）を形成する」</p>
+        </div>
+    </div>
+
+    <!-- =============== 第4回 =============== -->
+    <div id="quiz-sec-4" class="quiz-section">
+        <h2>半導体工学１ 復習テスト（第４回） <sup>[7-9]</sup></h2>
+        
+        <div class="question-block">
+            <div class="question-title">【問１】</div>
+            <p>Cuの抵抗率が低い理由を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「(1)<input type="text" class="quiz-input" data-ans="伝導">帯である(2)<input type="text" class="quiz-input" data-ans="4s">バンドの半分程度しか電子が詰まっておらず、その(3)<input type="text" class="quiz-input" data-ans="電子">が自由に動き回ることができるため」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問２】</div>
+            <p>KClの抵抗率が高い理由を記述した以下の説明文の空所を埋めよ。※大文字・小文字を区別します</p>
+            <p>「(1)<input type="text" class="quiz-input" data-ans="伝導">帯である(2)<input type="text" class="quiz-input" data-ans="K" data-type="strict">の(3)<input type="text" class="quiz-input" data-ans="4s">バンドに電子が詰まっておらず、かつ、(4)<input type="text" class="quiz-input" data-ans="価電子">帯である(5)<input type="text" class="quiz-input" data-ans="Cl" data-type="strict">の(6)<input type="text" class="quiz-input" data-ans="3p">バンドとの(7)<input type="text" class="quiz-input" data-ans="バンドギャップ">も大きく、自由に動き回ることができる(8)<input type="text" class="quiz-input" data-ans="電子">が存在しないため」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問３】</div>
+            <p>絶対零度において Si の抵抗率が高い理由を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「(1)<input type="text" class="quiz-input" data-ans="バンドギャップ">を越えて(2)<input type="text" class="quiz-input" data-ans="伝導">帯に(3)<input type="text" class="quiz-input" data-ans="励起">する電子がおらず、自由に動き回ることができる(4)<input type="text" class="quiz-input" data-ans="電子">と(5)<input type="text" class="quiz-input" data-ans="ホール">が存在しないため」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問４】</div>
+            <p>室温程度の有限温度において Si の抵抗率が幾分低くなる理由を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「ある程度の数の電子が(1)<input type="text" class="quiz-input" data-ans="バンドギャップ">を越えて(2)<input type="text" class="quiz-input" data-ans="伝導">帯に(3)<input type="text" class="quiz-input" data-ans="励起">し、自由に動き回ることができる(4)<input type="text" class="quiz-input" data-ans="電子">と(5)<input type="text" class="quiz-input" data-ans="ホール">が存在するため」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問５】</div>
+            <p>導体の抵抗率が低い理由を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「導体の原子間結合は(1)<input type="text" class="quiz-input" data-ans="金属">結合であり、原子の間を(2)<input type="text" class="quiz-input" data-ans="電子">が自由に動き回っているため」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問６】</div>
+            <p>絶縁体の抵抗率が高い理由を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「絶縁体の原子間結合は(1)<input type="text" class="quiz-input" data-ans="イオン">結合であり、一方の原子が他方の原子に(2)<input type="text" class="quiz-input" data-ans="電子">を渡すことで(3)<input type="text" class="quiz-input" data-ans="陽イオン">と(4)<input type="text" class="quiz-input" data-ans="陰イオン">を形成し、それらが(5)<input type="text" class="quiz-input" data-ans="クーロン力">で結びつき、自由に動き回ることができる(6)<input type="text" class="quiz-input" data-ans="電子">が存在しないため」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問７】</div>
+            <p>絶対零度において半導体の抵抗率が高い理由を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「半導体の原子間結合は(1)<input type="text" class="quiz-input" data-ans="共有">結合であり、原子同士が互いに(2)<input type="text" class="quiz-input" data-ans="電子">を共有し、絶対零度では自由に動き回ることができる(3)<input type="text" class="quiz-input" data-ans="電子">と(4)<input type="text" class="quiz-input" data-ans="ホール">が存在しないため」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問８】</div>
+            <p>室温程度の有限温度において半導体の抵抗率が幾分低くなる理由を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「有限温度では(1)<input type="text" class="quiz-input" data-ans="共有">結合のいくつかが(2)<input type="text" class="quiz-input" data-ans="切断">され、自由に動き回ることができる(3)<input type="text" class="quiz-input" data-ans="電子">と(4)<input type="text" class="quiz-input" data-ans="ホール">が存在するため」</p>
+        </div>
+    </div>
+
+    <!-- =============== 第5回 =============== -->
+    <div id="quiz-sec-5" class="quiz-section">
+        <h2>半導体工学１ 復習テスト（第５回） <sup>[10, 11]</sup></h2>
+        
+        <div class="question-block">
+            <div class="question-title">【問１】</div>
+            <p>温度が上昇すると導体の抵抗値はどのように変化するかを記述した以下の説明文の空所を埋めよ。</p>
+            <p>「温度の上謝により(1)<input type="text" class="quiz-input" data-ans="格子振動">による散乱が大きくなるため電子の(2)<input type="text" class="quiz-input" data-ans="平均自由行程">は短く抵抗値は(3)<input type="text" class="quiz-input" data-ans="上">がる」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問２】</div>
+            <p>温度が上昇すると半導体の抵抗値はどのように変化するかをバンド構造の観点から記述した以下の説明文の空所を埋めよ。</p>
+            <p>「温度の上昇により(1)<input type="text" class="quiz-input" data-ans="伝導">帯である(2)<input type="text" class="quiz-input" data-ans="励起">する(3)<input type="text" class="quiz-input" data-ans="電子">と(4)<input type="text" class="quiz-input" data-ans="価電子">帯に生成する(5)<input type="text" class="quiz-input" data-ans="ホール">が増えるため抵抗値は(6)<input type="text" class="quiz-input" data-ans="下">がる」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問３】</div>
+            <p>温度が上昇すると半導体の抵抗値はどのように変化するかを原子間結合の観点から記述した以下の説明文の空所を埋めよ。</p>
+            <p>「温度の上昇により(1)<input type="text" class="quiz-input" data-ans="共有">結合は弱くなり、その結果、自由に動き回ることができる(2)<input type="text" class="quiz-input" data-ans="電子">と(3)<input type="text" class="quiz-input" data-ans="ホール">が増え抵抗値は(4)<input type="text" class="quiz-input" data-ans="下">がる」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問４】</div>
+            <p>半導体のホールについて記述した以下の説明文の空所を埋めよ。</p>
+            <p>「電子が熱・光エネルギーにより(1)<input type="text" class="quiz-input" data-ans="伝導">帯に励起することで(2)<input type="text" class="quiz-input" data-ans="価電子">帯に生成するホールは、(3)<input type="text" class="quiz-input" data-ans="正電荷">を持つ(4)<input type="text" class="quiz-input" data-ans="仮想的">な粒子として電流に寄与する」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問５】</div>
+            <p>移動度について記述した以下の説明文の空所を埋めよ。</p>
+            <p>「移動度は(1)<input type="text" class="quiz-input" data-ans="ドリフト速度">と(2)<input type="text" class="quiz-input" data-ans="電場の強度">の比で定義され、(3)<input type="text" class="quiz-input" data-ans="ホール">よりも(4)<input type="text" class="quiz-input" data-ans="電子">の方が高い」</p>
+        </div>
+    </div>
+
+    <!-- =============== 第6回 =============== -->
+    <div id="quiz-sec-6" class="quiz-section">
+        <h2>半導体工学１ 復習テスト（第６回） <sup>[12-14]</sup></h2>
+        
+        <div class="question-block">
+            <div class="question-title">【問１】</div>
+            <p>ｎ型半導体に関する以下の説明文の空所を埋めよ。※大文字・小文字を区別します</p>
+            <p>「ｎ型半導体は真性半導体に電子を(1)<input type="text" class="quiz-input" data-ans="提供">する不純物を(2)<input type="text" class="quiz-input" data-ans="ドーピング">した半導体である。例えば、Si からなる真性半導体に(3)<input type="text" class="quiz-input" data-ans="P" data-type="strict">、As、Sb、Bi を(2)するとｎ型半導体になる。ここで、これらの不純物原子を(4)<input type="text" class="quiz-input" data-ans="ドナー">と呼ぶ。」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問２】</div>
+            <p>ｐ型半導体に関する以下の説明文の空所を埋めよ。※大文字・小文字を区別します</p>
+            <p>「ｐ型半導体は真性半導体に電子を(1)<input type="text" class="quiz-input" data-ans="捕捉">する不純物を(2)<input type="text" class="quiz-input" data-ans="ドーピング">した半導体である。例えば、Si からなる真性半導体に B、(3)<input type="text" class="quiz-input" data-ans="Al" data-type="strict">、Ga、In、Tl を(2)するとｐ型半導体になる。ここで、これらの不純物原子を(4)<input type="text" class="quiz-input" data-ans="アクセプタ">と呼ぶ。」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問３】</div>
+            <p>同じ温度で比較した場合、真性半導体よりｎ型半導体の抵抗値が低い理由を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「同じ温度で比較した場合、伝導帯へ熱励起する電子とそれにより価電子帯に生成するホールは真性半導体、ｎ型半導体ともに同数である。しかしながら、ｎ型半導体のバンド構造には、(1)<input type="text" class="quiz-input" data-ans="伝導">帯のすぐ(2)<input type="text" class="quiz-input" data-ans="下">に(3)<input type="text" class="quiz-input" data-ans="ドナー">レベルが存在する。そのため、(3)レベルから(4)<input type="text" class="quiz-input" data-ans="伝導">帯へ熱励起する(5)<input type="text" class="quiz-input" data-ans="電子">が存在し、結果として抵抗値は低くなる。従って、ｎ型半導体の場合、(6)<input type="text" class="quiz-input" data-ans="多数">キャリアは電子、(7)<input type="text" class="quiz-input" data-ans="少数">キャリアはホールとなる。」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問４】</div>
+            <p>同じ温度で比較した場合、真性半導体よりｐ型半導体の抵抗値が低い理由を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「同じ温度で比較した場合、伝導帯へ熱励起する電子とそれにより価電子帯に生成するホールは真性半導体、ｐ型半導体ともに同数である。しかしながら、ｐ型半導体のバンド構造には、(1)<input type="text" class="quiz-input" data-ans="価電子">帯のすぐ(2)<input type="text" class="quiz-input" data-ans="上">に(3)<input type="text" class="quiz-input" data-ans="アクセプタ">レベルが存在する。そのため、(4)<input type="text" class="quiz-input" data-ans="価電子">帯から(3)レベルへ熱励起する(5)<input type="text" class="quiz-input" data-ans="電子">が存在し、結果として(6)<input type="text" class="quiz-input" data-ans="価電子">帯に(7)<input type="text" class="quiz-input" data-ans="ホール">が生成し抵抗値は低くなる。従ってｐ型半導体の場合、(8)<input type="text" class="quiz-input" data-ans="少数">キャリアは電子、(9)<input type="text" class="quiz-input" data-ans="多数">キャリアはホールとなる。」</p>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">【問５】</div>
+            <p>ｎ型半導体であることを証明する方法を記述した以下の説明文の空所を埋めよ。</p>
+            <p>「電流が流れる半導体に対して、それと垂直方向に磁場を印加すると、電流と磁場の両方に直交する方向に(1)<input type="text" class="quiz-input" data-ans="ローレンツ">力が働く。これにより(2)<input type="text" class="quiz-input" data-ans="キャリア">が一方向に偏り、試料の垂直方向に(3)<input type="text" class="quiz-input" data-ans="電位差">が生じる。上記の現象は(4)<input type="text" class="quiz-input" data-ans="フレミングの左手">則で説明でき、中指が(5)<input type="text" class="quiz-input" data-ans="電流">の方向、人差し指が(6)<input type="text" class="quiz-input" data-ans="磁場">の方向、親指が(1)力の向きとなる。もし親指の向きの試料面が(7)<input type="text" class="quiz-input" data-ans="負">電位となる場合、電流の担い手は(8)<input type="text" class="quiz-input" data-ans="電子">であり、試料はｎ型半導体であると判定できる。この現象は(9)<input type="text" class="quiz-input" data-ans="ホール効果">と呼ばれる。」</p>
+        </div>
+    </div>
+
+    <!-- 操作・結果表示エリア -->
+    <div class="action-area">
+        <button class="action-btn score-btn" onclick="checkAnswers()">採点する</button>
+        <button class="action-btn reset-btn" onclick="resetForm()">リセット</button>
+    </div>
+    
+    <div id="result-message" class="result-msg"></div>
+    <div id="correct-answers-list" class="answer-list"></div>
+
+</div>
+
+<script>
+    let currentTab = 1;
+
+    // タブ切り替え機能
+    function switchTab(tabNum) {
+        currentTab = tabNum;
+        
+        document.querySelectorAll('.quiz-section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        
+        document.getElementById(`quiz-sec-${tabNum}`).classList.add('active');
+        document.querySelectorAll('.tab-btn')[tabNum - 1].classList.add('active');
+        
+        document.getElementById('result-message').innerHTML = '';
+        document.getElementById('correct-answers-list').style.display = 'none';
+    }
+
+    // 採点機能
+    function checkAnswers() {
+        const currentSection = document.getElementById(`quiz-sec-${currentTab}`);
+        const inputs = currentSection.querySelectorAll('.quiz-input');
+        let correctCount = 0;
+        let totalCount = inputs.length;
+        let answerReport = "<h3>正解一覧:</h3><ul>";
+
+        inputs.forEach((input, index) => {
+            const userAnswer = input.value.trim();
+            const correctAnsAttr = input.getAttribute('data-ans');
+            const dataType = input.getAttribute('data-type');
+            
+            let isCorrect = false;
+
+            if (dataType === "strict") {
+                // 大文字小文字を【厳密に】区別する（Al, Si, P, 元素記号、電子構造など）
+                isCorrect = (userAnswer === correctAnsAttr);
+            } else if (dataType === "multi") {
+                // 順不同スペース区切り（軌道など）※大文字小文字は区別しない
+                const userSet = new Set(userAnswer.toLowerCase().split(/\s+/).filter(Boolean));
+                const correctSet = new Set(correctAnsAttr.toLowerCase().split(' '));
+                isCorrect = (userSet.size === correctSet.size) && [...userSet].every(item => correctSet.has(item));
+            } else if (dataType === "or") {
+                // 複数の正解候補がある場合 (半径 or サイズ) ※大文字小文字は区別しない
+                const allowedAnswers = correctAnsAttr.split(',');
+                isCorrect = allowedAnswers.includes(userAnswer);
+            } else {
+                // 通常の一致判定 ※大文字小文字は区別しない
+                isCorrect = (userAnswer.toLowerCase() === correctAnsAttr.toLowerCase());
+            }
+
+            if (isCorrect) {
+                input.classList.remove('incorrect');
+                input.classList.add('correct');
+                correctCount++;
+            } else {
+                input.classList.remove('correct');
+                input.classList.add('incorrect');
+            }
+            
+            answerReport += `<li>問題の空所 [${index + 1}]: <strong>${correctAnsAttr.replace(',', ' または ')}</strong> (あなたの回答: ${userAnswer || '未入力'})</li>`;
+        });
+
+        answerReport += "</ul>";
+
+        const resultMsg = document.getElementById('result-message');
+        const scorePercent = Math.round((correctCount / totalCount) * 100);
+        
+        if (scorePercent === 100) {
+            resultMsg.style.color = "var(--success-color)";
+            resultMsg.innerHTML = `満点！ ${correctCount} / ${totalCount} 正解です！完璧ですね！`;
+        } else {
+            resultMsg.style.color = "var(--primary-color)";
+            resultMsg.innerHTML = `採点結果: ${correctCount} / ${totalCount} 正解 (正解率: ${scorePercent}%)`;
+        }
+
+        const reportDiv = document.getElementById('correct-answers-list');
+        reportDiv.innerHTML = answerReport;
+        reportDiv.style.display = 'block';
+    }
+
+    // リセット機能
+    function resetForm() {
+        const currentSection = document.getElementById(`quiz-sec-${currentTab}`);
+        const inputs = currentSection.querySelectorAll('.quiz-input');
+        
+        inputs.forEach(input => {
+            input.value = '';
+            input.classList.remove('correct', 'incorrect');
+        });
+
+        document.getElementById('result-message').innerHTML = '';
+        document.getElementById('correct-answers-list').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
